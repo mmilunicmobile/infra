@@ -1,0 +1,18 @@
+[Unit]
+Description=Personal deployment runner
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/home/agent/infra
+ExecStart=/home/agent/.local/bin/uv run main.py
+Environment=PYTHONUNBUFFERED=1
+Environment=GIT_TERMINAL_PROMPT=0
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
